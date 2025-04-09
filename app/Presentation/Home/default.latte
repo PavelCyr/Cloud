@@ -1,0 +1,39 @@
+{block content}
+    <div class="d-flex justify-content-between mb-4">
+        <h3>Your Files</h3>
+        <form action="{link File:createFolder $currentFolder}" method="post" class="d-flex gap-2">
+            <input type="text" name="name" placeholder="New folder name" class="form-control" required>
+            <button type="submit" class="btn btn-primary">Create Folder</button>
+        </form>
+    </div>
+
+    <div class="list-group">
+        {$currentFolderName}
+        {if $currentFolder !== null}
+            <a href="{link Home: $parentFolder}" class="list-group-item list-group-item-action">
+                📁 .. (Parent Folder)
+            </a>
+        {/if}
+
+        {foreach $files as $file}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    {if $file->type === 'folder'}
+                        📁 <a href="{link Home: $file->id}">{$file->name}</a>
+                    {else}
+                        📄 {$file->name}
+                    {/if}
+                </div>
+                <div class="btn-group">
+                    {if $file->type === 'file'}
+                        <a href="{link File:download $file->id}" class="btn btn-primary">Download</a>
+                    {/if}
+                    <a href="{link File:delete $file->id}" class="btn btn-sm btn-danger"
+                       data-confirm="Are you sure you want to delete this {if $file->type === 'folder'}folder and all its contents{else}file{/if}?">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+            </div>
+        {/foreach}
+    </div>
+{/block}
